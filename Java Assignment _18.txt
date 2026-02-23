@@ -1,0 +1,213 @@
+                           Java Programming Assignment 18 
+
+ 	 	 	         Part A:Theory Questions 
+
+1)What is difference between While and do -while loops? 
+ans:   Feature                      while loop 	                                do-while loop 
+Condition Check: 	Checks condition before  	                Checks condition after  
+                                         executing.                                                executing .                                  
+ 	 	 	 	 	 	 	    
+Execution: 	 	May execute 0 times.          	 	     Executes at least 1        	  	 	 	 	 	 	 	         time. 
+Syntax Ends With: 	No semicolon at end.                            Must have semicolon (;) at      	 	 	 	 	 	 	end. 
+Type:                         Entry controlled loop.                            Exit controlled loop. 
+ 
+2)Explain the difference between return and System.exit(). 
+Ans:  Feature                                 return 	                                     System.exit() 
+Purpose: 	                   Exits from method. 	               Terminates entire program   
+ 	 	 	 	 	 	 	 	 	JVM. 
+Scope:                              Only current method. 	             Whole application.                                 
+Used In: 	                    Inside methods.                          Anywhere in program. 
+Program Continues?       Yes (if main not ended). 	            No (program stops      	  	 	 	 	 	 	 	      immediately) . 
+3)What are checked and unchecked exception? ans: 
+1)Checked Exceptions: 
+ Checked at compile time. 
+Must be handled using try-catch or throws. 
+ If not handled ? Compile time error. 
+Examples: 
+IOException. 
+SQLException. 
+ClassNotFoundException. 
+2)Unchecked Exceptions: 
+ Checked at runtime. 
+ Not compulsory to handle. 
+ Occur due to logical errors. 
+Examples: 
+ArithmeticException. 
+NullPointerException. 
+ArrayIndexOutOfBoundsException. 
+4)Difference between throw and throws. 
+Ans: 
+Feature  	 	throw  	 	 	 	 	throws Purpose: Used to throw an exception manually. 	     Used to declare exception Used In: Inside method body.                                          In method signature. Number of Exception: Only one at a time. 	                             Can declare multiple. 
+Keyword Type:      Action keyword.                                           Declaration keyword. 
+ 
+5)What is custom exception? 
+Ans:Custom exception is a user-defined exception created by extending Exception or RuntimeException to handle application-specific errors. 
+A custom exception is a user-defined exception. 
+ We create our own exception class. 
+ It is used when built-in exceptions are not enough. 
+Custom exception = Exception created by programmer. 
+Custom exception must extend Exception or RuntimeException. 
+Constructor should call super(message). 
+Used for business logic validation. 
+ 
+ 	 	 	     Part B:Programming Questions 
+1)write a program to show constructor chaining. ans: 
+public class Student {     private String name;     private int age;     private String studentId; 
+     
+    public Student(String name) {                 this(name, 18, "ID-Unknown"); 
+        System.out.println("Default constructor called for " + this.name); 
+    } 
+     
+    public Student(String name, int age) {                 this(name, age, "ID-Unknown"); 
+        System.out.println("Constructor with name and age called"); 
+    } 
+ 
+        public Student(String name, int age, String studentId) {         this.name = name; 
+
+        this.age = age;         this.studentId = studentId; 
+        System.out.println("Primary constructor called"); 
+    }  
+     
+    public void display() { 
+        System.out.println("Name: " + name + ", Age: " + age + ", ID: " + studentId); 
+    } 
+ 
+    public static void main(String[] args) { 
+        System.out.println("Creating student with only name:");         Student std1 = new Student("Zoro");         std1.display(); 
+         
+        System.out.println("\nCreating student with name and age:");         Student std2 = new Student("Nami", 19);         std2.display(); 
+    } 
+} 
+2)write a program to demonstrate use of this and super. 
+Ans: 
+1)Constructor Chaining using this(). 
+class Student { 
+Student() { 
+System.out.println("Default Constructor"); 
+    Student(int id) {         this();   // calling default constructor 
+        System.out.println("ID Constructor: " + id); 
+    } 
+    Student(int id, String name) {         this(id);   // calling second constructor 
+        System.out.println("Name Constructor: " + name); 
+    } 
+    public static void main(String[] args) { 
+        Student s = new Student(101, "Rutuja"); 
+    } 
+} 
+           2)Constructor Chaining using super(). 
+class Parent { 
+    Parent() { 
+        System.out.println("Parent Constructor"); 
+    } 
+} 
+class Child extends Parent { 
+    Child() {         super();   // calling parent constructor 
+        System.out.println("Child Constructor"); 
+    } 
+public static void main(String[] args) { 
+Child c = new Child(); 
+} 
+3)Write a program to count number of objects created using static variable. 
+class Counter { 
+ 
+    static int count = 0;   
+ 
+    Counter() {         count++;    
+        System.out.println("Object Created. Count = " + count); 
+    } 
+ 
+    public static void main(String[] args) { 
+ 
+        Counter c1 = new Counter(); 
+        Counter c2 = new Counter();         Counter c3 = new Counter(); 
+ 
+        System.out.println("Total Objects Created = " + Counter.count); 
+    } } 
+4)Write a program to demonstrate static block execution order. 
+class Parent { 
+ 
+static { 
+System.out.println("Parent Static Block"); 
+
+ 
+    Parent() { 
+        System.out.println("Parent Constructor"); 
+    } 
+} 
+ 
+class Child extends Parent { 
+ 
+    static { 
+        System.out.println("Child Static Block"); 
+    } 
+ 
+    Child() { 
+        System.out.println("Child Constructor"); 
+    } 
+ 
+    public static void main(String[] args) { 
+        Child obj = new Child(); 
+    } 
+} 
+O/p: 	Parent Static Block. 
+Child Static Block. 
+Parent Constructor. 
+Child Constructor. 
+ 
+5)Write a program to demonstrate  use of final variable. public class FinalVariableExample { 
+ 
+    // A static final variable is a class-level constant. 
+    public static final double PI = 3.14159; 
+ 
+    // A final instance variable (blank final) must be initialized in the constructor or an instance block. 
+    final int speedLimit; 
+ 
+    public FinalVariableExample() { 
+        // Initialize the blank final variable in the constructor         speedLimit = 60; 
+    } 
+ 
+    public void displayConstants() { 
+        System.out.println("The value of PI is: " + PI); 
+        System.out.println("The speed limit is: " + speedLimit); 
+    } 
+ 
+    public void tryToChangeFinalVariable() { 
+         
+        speedLimit = 40; // Error: cannot assign a value to final variable speedLimit         PI = 3.14;     // Error: cannot assign a value to final variable PI 
+        */ 
+        System.out.println("\nAttempting to change 'speedLimit' or 'PI' will result in a compile-time error."); 
+    } 
+ 
+    public static void main(String[] args) { 
+        FinalVariableExample obj = new FinalVariableExample();         obj.displayConstants();         obj.tryToChangeFinalVariable(); 
+ 
+        final String programName = "Final Variable Demo"; 
+        System.out.println("\nProgram Name: " + programName); 
+         
+    } 
+} 
+ 
+
+
+
+
+
+
+    
+        
+    } 
+
+    
+        
+    } 
+
+    
+        
+    } 
+
+
+
+
+
+
+
